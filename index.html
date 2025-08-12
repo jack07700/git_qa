@@ -10,29 +10,31 @@
       --card:rgba(255,255,255,.06); --card-border:rgba(125,246,255,.25);
       --accent:#7df6ff; --accent2:#a78bfa;
       --good:#34d399; --warn:#fbbf24; --bad:#f87171;
+      --neon-blue: #0d0dfda8;
       --chip:rgba(12,20,45,.6);
       --shadow:0 14px 40px rgba(0,0,0,.45);
-      --glow:0 0 18px rgba(125,246,255,.35), 0 0 36px rgba(167,139,250,.28);
-    }
-    .theme-light:root{
-      --bg:#f5f7ff; --text:#0d1428; --muted:#5f6b87;
-      --card:rgba(10,20,60,.06); --card-border:rgba(15,20,60,.18);
-      --accent:#006d92; --accent2:#6d28d9; --chip:rgba(220,226,255,.7);
-      --shadow:0 14px 34px rgba(40,50,100,.18); --glow:none;
+      --glow:0 0 12px rgba(125,246,255,.20), 0 0 24px rgba(167,139,250,.15);
     }
     *{box-sizing:border-box}
     html,body{height:100%}
     body{margin:0; color:var(--text); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif; background:var(--bg); overflow-x:hidden}
     .space3d{position:fixed; inset:0; z-index:-2}
     .glow-layer{position:fixed; inset:-10%; pointer-events:none; z-index:-1; background:
-      radial-gradient(1200px 700px at 10% -10%, rgba(109,40,217,.28) 0%, transparent 55%),
-      radial-gradient(1000px 700px at 110% 10%, rgba(125,246,255,.22) 0%, transparent 60%),
-      radial-gradient(800px 600px at 50% 120%, rgba(167,139,250,.18) 0%, transparent 60%);
-      filter: blur(4px); opacity:.9}
+      radial-gradient(1200px 700px at 10% -10%, rgba(109,40,217,.35) 0%, transparent 50%),
+      radial-gradient(1000px 700px at 110% 10%, rgba(125,246,255,.28) 0%, transparent 55%),
+      radial-gradient(800px 600px at 50% 120%, rgba(167,139,250,.25) 0%, transparent 55%),
+      radial-gradient(600px 400px at 80% 20%, rgba(255,107,107,.15) 0%, transparent 60%),
+      radial-gradient(500px 500px at 20% 80%, rgba(52,211,153,.12) 0%, transparent 65%);
+      filter: blur(6px); opacity:1; animation: glowPulse 8s ease-in-out infinite alternate}
+    
+    @keyframes glowPulse {
+      0% { opacity: 0.9; transform: scale(1) }
+      100% { opacity: 1.1; transform: scale(1.02) }
+    }
+    
     header{position:sticky; top:0; z-index:20; backdrop-filter: blur(12px) saturate(1.2);
       background: linear-gradient(180deg, rgba(4,6,17,.7), rgba(4,6,17,.35));
       border-bottom:1px solid rgba(125,246,255,.18)}
-    .theme-light header{background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.55)); border-bottom:1px solid var(--card-border)}
     .container{max-width:1200px; margin:0 auto; padding:16px 20px}
     .title{display:flex; align-items:center; gap:12px; margin:4px 0 8px; font-size:30px; font-weight:900; letter-spacing:.2px; text-shadow: var(--glow)}
     .glitch{position:relative; display:inline-block}
@@ -40,20 +42,41 @@
     .glitch:before{transform:translate(1.2px,-1.2px); color:#7df6ff}
     .glitch:after{transform:translate(-1.2px,1.2px); color:#a78bfa}
     .top-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
-    .search{flex:1; min-width:260px; display:flex; align-items:center; gap:10px; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border:1px solid var(--card-border); border-radius:14px; padding:10px 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06)}
-    .search input{flex:1; background:transparent; border:0; outline:0; color:var(--text); font-size:14px}
-    .btn{appearance:none; border:1px solid var(--card-border); background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02)); color:var(--text); padding:8px 10px; border-radius:12px; font-size:12px; cursor:pointer}
-    .chips{display:flex; gap:8px; flex-wrap:wrap}
-    .chip{background:var(--chip); color:inherit; border:1px solid var(--card-border); padding:8px 10px; border-radius:999px; font-size:12px; cursor:pointer; user-select:none; transition: transform .08s ease, box-shadow .2s, outline-color .2s}
+    .btn{appearance:none; border:1px solid var(--card-border); background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02)); color:var(--text); padding:8px 10px; border-radius:12px; font-size:12px; cursor:pointer; transition: border-color .2s ease;}
+    .chips{display:flex; gap:8px; flex-wrap:wrap; flex-grow: 1;}
+    .chip{background:var(--chip); color:inherit; border:1px solid var(--card-border); padding:8px 12px; border-radius:999px; font-size:14px; cursor:pointer; user-select:none; transition: transform .08s ease, box-shadow .2s, outline-color .2s}
     .chip:hover{transform: translateY(-1px)}
     .chip.active{outline:2px solid var(--accent); box-shadow: var(--glow)}
     main{padding:16px 0 44px}
     .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:18px; padding:0 20px}
-    .card{grid-column:span 12; border:1px solid var(--card-border); border-radius:18px; overflow:hidden; background:
-      linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+    .card{grid-column:span 12; border:1px solid var(--card-border); border-radius:18px; overflow:hidden; position:relative; background:
+      linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04)),
       radial-gradient(1000px 200px at 20% -60%, rgba(125,246,255,.16), transparent 70%),
       radial-gradient(1000px 200px at 120% -30%, rgba(167,139,250,.18), transparent 70%);
-      box-shadow: var(--shadow); transform-style: preserve-3d; will-change: transform}
+      box-shadow: var(--shadow); transform-style: preserve-3d; will-change: transform;
+      transition: transform 0.1s ease;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px; 
+      padding: 2px; 
+      background: var(--neon-blue);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      filter: drop-shadow(0 0 5px var(--neon-blue));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    
+    .card:hover::before,
+    .card:has(details[open])::before {
+        opacity: 1;
+    }
+
     @media(min-width:900px){.card{grid-column:span 6}}
     .card-header{padding:14px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--card-border); background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0))}
     .card-title{margin:0; font-size:16px; font-weight:900; display:flex; gap:10px; align-items:center}
@@ -67,8 +90,25 @@
     .cmd{display:grid; gap:8px; padding:12px; border-top:1px solid var(--card-border); background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.18))}
     code{background:#0b1022; color:#d9fbff; border:1px solid rgba(125,246,255,.20); padding:10px 12px; border-radius:10px; font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; overflow:auto; box-shadow: inset 0 0 24px rgba(125,246,255,.06)}
     .row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
-    .btn.copy{border-color:rgba(125,246,255,.45); background:linear-gradient(180deg,#13203a,#0f1a31)}
-    .btn.good{border-color:rgba(52,211,153,.45); background:linear-gradient(180deg,#123023,#0f1f1a)}
+    .btn.copy{
+        border-color:rgba(125,246,255,.45);
+        background:linear-gradient(180deg,#13203a,#0f1a31);
+        color: var(--accent);
+        text-shadow: 0 0 8px rgba(125,246,255,.5);
+    }
+    .btn.copy:hover{ border-color: var(--accent); }
+    .btn.good{border-color:rgba(52,211,153,.45); background:linear-gradient(180deg,#123023,#0f1a31); color: var(--text); text-shadow: none;}
+    .cmd.destructive code {
+        border-color: var(--bad);
+        box-shadow: inset 0 0 24px rgba(248,113,113,.15);
+        color: var(--bad);
+        text-shadow: 0 0 8px rgba(248, 113, 113, 0.4);
+    }
+    .cmd.destructive .tag {
+        background: #401523;
+        color: var(--bad);
+        border-color: rgba(248,113,113,.4);
+    }
     .hint{color:var(--muted); font-size:12.5px}
     .tag{font-size:11px; color:#a9b9ce; background:#0d1636; border:1px solid var(--card-border); padding:3px 8px; border-radius:999px}
     .hidden{display:none !important}
@@ -87,12 +127,6 @@
       </div>
 
       <div class="top-row">
-        <div class="search" title="Натисни / для швидкого фокусу">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.3-4.3m1.3-4.7a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="search" type="search" placeholder="Шукати команду або тему: pull request, conflict, rebase, stash…"/>
-          <button class="btn" id="clear">Очистити</button>
-        </div>
-
         <div class="chips" id="chips">
           <div class="chip active" data-filter="all">Усе</div>
           <div class="chip" data-filter="basics">Basics</div>
@@ -106,14 +140,7 @@
           <div class="chip" data-filter="conflicts">Conflicts</div>
           <div class="chip" data-filter="rebase">Rebase</div>
           <div class="chip" data-filter="recipes">QA Recipes</div>
-          <div class="chip" data-filter="merge">Merge/Delete</div>
         </div>
-
-        <select id="themeSelect" class="btn" title="Тема (Alt+T)">
-          <option value="auto">Auto</option>
-          <option value="dark">Dark</option>
-          <option value="light">Light</option>
-        </select>
       </div>
     </div>
   </header>
@@ -121,7 +148,7 @@
   <main class="container">
     <section class="grid" id="cards"></section>
   </main>
-  <div class="tips container">/ — пошук, Alt+T — тема. Клік “Копіювати” для вставки в термінал.</div>
+  <div class="tips container">Клік “Копіювати” для вставки в термінал.</div>
 
   <script type="module">
     // Three.js 3D background
@@ -135,47 +162,60 @@
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 2000);
     camera.position.set(0,0,65);
+    camera.lookAt(0,0,0);
 
-    // Stars
-    const starCount = 2200;
+    // Realistic starfield
+    const starCount = 3500;
     const starGeo = new THREE.BufferGeometry();
     const positions = new Float32Array(starCount*3);
     const colors = new Float32Array(starCount*3);
-    const colorA = new THREE.Color(0x7df6ff), colorB = new THREE.Color(0xa78bfa);
+    const starColors = [new THREE.Color(0xffffff), new THREE.Color(0xfff5e6), new THREE.Color(0xffe4b3), new THREE.Color(0x7df6ff), new THREE.Color(0xa78bfa), new THREE.Color(0xff6b6b)];
     for(let i=0;i<starCount;i++){
-      const r = 220*Math.pow(Math.random(),0.6)+20;
+      const r = 400*Math.pow(Math.random(),0.8)+50;
       const theta = Math.random()*Math.PI*2;
       const phi = Math.acos(2*Math.random()-1);
       const x = r*Math.sin(phi)*Math.cos(theta);
       const y = r*Math.sin(phi)*Math.sin(theta);
       const z = r*Math.cos(phi);
       positions.set([x,y,z], i*3);
-      const c = colorA.clone().lerp(colorB, Math.random());
-      colors.set([c.r,c.g,c.b], i*3);
+      const colorChoice = starColors[Math.floor(Math.random() * starColors.length)];
+      colors.set([colorChoice.r, colorChoice.g, colorChoice.b], i*3);
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(positions,3));
     starGeo.setAttribute('color', new THREE.BufferAttribute(colors,3));
-    const starMat = new THREE.PointsMaterial({size:0.9, sizeAttenuation:true, vertexColors:true, transparent:true, opacity:0.9, depthWrite:false});
+    const starMat = new THREE.PointsMaterial({size: 1.2, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending});
     const stars = new THREE.Points(starGeo, starMat);
     scene.add(stars);
-
-    function glowSphere(radius,color,pos){
-      const base = new THREE.Mesh(new THREE.SphereGeometry(radius,32,32), new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.12}));
-      base.position.copy(pos);
-      const halo = new THREE.Mesh(new THREE.SphereGeometry(radius*1.8,32,32), new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.06}));
-      base.add(halo); return base;
+    
+    // Planetary system
+    const planets = [];
+    function createPlanet(radius, color, pos, ringInfo = null) {
+        const group = new THREE.Group();
+        const planet = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 32), new THREE.MeshBasicMaterial({ color: color }));
+        group.add(planet);
+        if (ringInfo) {
+            const ring = new THREE.Mesh(new THREE.RingGeometry(ringInfo.inner, ringInfo.outer, 64), new THREE.MeshBasicMaterial({ color: ringInfo.color, side: THREE.DoubleSide, transparent: true, opacity: ringInfo.opacity, blending: THREE.AdditiveBlending }));
+            ring.rotation.x = ringInfo.rotationX;
+            group.add(ring);
+        }
+        group.position.copy(pos);
+        scene.add(group);
+        planets.push(group);
     }
-    const orb1 = glowSphere(10,0x7df6ff,new THREE.Vector3(-25,15,-40));
-    const orb2 = glowSphere(8,0xa78bfa,new THREE.Vector3(28,-10,-30));
-    scene.add(orb1,orb2);
+    createPlanet(18, 0x4f94cd, new THREE.Vector3(-80, 30, -200));
+    createPlanet(12, 0xcd853f, new THREE.Vector3(120, -40, -180));
+    createPlanet(22, 0xffeaa7, new THREE.Vector3(60, 50, -250), { inner: 28, outer: 38, color: 0xc4b5fd, opacity: 0.6, rotationX: Math.PI * 0.7 });
 
-    // Nebula plane
-    const nebula = new THREE.Mesh(new THREE.PlaneGeometry(400,220), new THREE.MeshBasicMaterial({color:0x20304a,transparent:true,opacity:0.18}));
-    nebula.position.set(0,0,-120);
-    scene.add(nebula);
+    // Nebulas
+    const nebulaGroup = new THREE.Group();
+    const nebula1 = new THREE.Mesh(new THREE.PlaneGeometry(500, 280), new THREE.MeshBasicMaterial({color: 0x2d1b69, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending}));
+    nebula1.position.set(0, 0, -400); nebulaGroup.add(nebula1);
+    const neonNebula1 = new THREE.Mesh(new THREE.PlaneGeometry(300, 180), new THREE.MeshBasicMaterial({color: 0x7df6ff, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending}));
+    neonNebula1.position.set(-100, 50, -380); neonNebula1.rotation.z = Math.PI * 0.2; nebulaGroup.add(neonNebula1);
+    const neonNebula2 = new THREE.Mesh(new THREE.PlaneGeometry(250, 200), new THREE.MeshBasicMaterial({color: 0xa78bfa, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending}));
+    neonNebula2.position.set(120, -60, -390); neonNebula2.rotation.z = -Math.PI * 0.15; nebulaGroup.add(neonNebula2);
+    scene.add(nebulaGroup);
 
-    const mouse = {x:0.5, y:0.5};
-    window.addEventListener('mousemove', (e)=>{ mouse.x=e.clientX/(window.innerWidth||1); mouse.y=e.clientY/(window.innerHeight||1); }, {passive:true});
     function onResize(){ const w=window.innerWidth,h=window.innerHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
     window.addEventListener('resize', onResize, {passive:true});
 
@@ -183,229 +223,161 @@
     function animate(){
       requestAnimationFrame(animate);
       t += 0.005;
-      const targetX = (mouse.x-0.5)*6;
-      const targetY = (mouse.y-0.5)*-4;
-      camera.position.x += (targetX - camera.position.x)*0.02;
-      camera.position.y += (targetY - camera.position.y)*0.02;
-      camera.lookAt(0,0,0);
-      stars.rotation.y += 0.0008;
-      stars.rotation.x += 0.0002;
-      orb1.position.x = -25 + Math.sin(t*0.6)*2.0;
-      orb1.position.y =  15 + Math.cos(t*0.4)*1.5;
-      orb2.position.x =  28 + Math.sin(t*0.7+1.3)*2.2;
-      orb2.position.y = -10 + Math.cos(t*0.5+0.7)*1.6;
+      stars.rotation.y += 0.0003;
+      planets.forEach(p => { p.rotation.y += 0.0005; });
+      nebulaGroup.rotation.z += 0.0001;
+      
+      for (const key in constellationLines) {
+          const line = constellationLines[key];
+          const material = line.material;
+          if (Math.abs(material.opacity - line.userData.targetOpacity) > 0.001) {
+              material.opacity += (line.userData.targetOpacity - material.opacity) * 0.05;
+          }
+      }
       renderer.render(scene, camera);
     }
-    onResize(); animate();
 
-    // -------- Data (перевірені команди та безпечні практики) --------
+    // -------- Data --------
     const sections = [
       {
-        id:"config",
-        title:"Початкова конфігурація та ідентифікація",
-        cat:"basics",
-        items:[
-          { q:"Налаштувати ім’я та email (глобально)", tags:["config","identity","basics"], cmds:[
-            `git config --global user.name "QA Tester"`,
-            `git config --global user.email "qa@example.com"`
-          ], hint:"Разова дія на машині. Для локального рівня прибери --global." },
+        id:"config", title:"Початкова конфігурація та ідентифікація", cat:"basics", items:[
+          { q:"Налаштувати ім’я та email (глобально)", tags:["config","identity","basics"], cmds:[ `git config --global user.name "QA Tester"`, `git config --global user.email "qa@example.com"` ], hint:"Разова дія. Важливо для ідентифікації ваших комітів у команді." },
           { q:"Перевірити конфіг з джерелами", tags:["config","inspect"], cmds:[`git config --list --show-origin`], hint:"Показує, звідки беруться значення." },
           { q:"Зберігати креденшіли (простий варіант)", tags:["auth","basics"], cmds:[`git config --global credential.helper store`], hint:"Для безпечнішого варіанта використовуй менеджер ОС." }
         ]
       },
       {
-        id:"clone-sync",
-        title:"Клон та синхронізація",
-        cat:"sync",
-        items:[
+        id:"clone-sync", title:"Клон та синхронізація", cat:"sync", items:[
           { q:"Клонувати репозиторій", tags:["clone","sync"], cmds:[`git clone <repo-url>`], hint:"Напр.: https://github.com/org/app.git" },
           { q:"Додати upstream (для форка)", tags:["remote","sync"], cmds:[`git remote add upstream <upstream-url>`], hint:"Щоб підтягувати оригінальні зміни у форк." },
-          { q:"Підтягнути останні зміни (ff-only)", tags:["pull","sync"], cmds:[`git pull --ff-only`], hint:"Запобігає зайвим merge‑комітам." },
+          { q:"Підтягнути останні зміни (ff-only)", tags:["pull","sync"], cmds:[`git pull --ff-only`], hint:"Запобігає зайвим merge-комітам. Якщо є локальні коміти, спочатку зроби rebase або merge." },
           { q:"Оновити всі віддалені посилання", tags:["fetch","sync"], cmds:[`git fetch --all --tags --prune`], hint:"Оновлює гілки/теги і видаляє неактуальні посилання." }
         ]
       },
       {
-        id:"branches",
-        title:"Робота з гілками",
-        cat:"branch",
-        items:[
-          { q:"Створити тестову гілку та перейти", tags:["branch","create"], cmds:[`git checkout -b qa/<short-task>`], hint:"Напр.: qa/login-validation." },
+        id:"branches", title:"Робота з гілками", cat:"branch", items:[
+          { q:"Створити тестову гілку та перейти", tags:["branch","create"], cmds:[`git checkout -b qa/<short-task>`], hint:"Напр.: qa/TICKET-123-login-bugfix. Завжди починай з оновленого main: git switch main && git pull." },
           { q:"Перемкнутись на існуючу гілку (switch)", tags:["branch","switch"], cmds:[`git switch <branch>`], hint:"Сучасна альтернатива checkout." },
           { q:"Список гілок (лок/віддалені)", tags:["branch","inspect"], cmds:[`git branch --all --verbose --sort=-committerdate`], hint:"«Свіжі» гілки зверху." },
           { q:"Видалити локальну гілку (безпечне)", tags:["branch","cleanup"], cmds:[`git branch -d <branch>`], hint:"-d відмовиться, якщо гілка не злита; -D — примусово (обережно)." }
         ]
       },
+       {
+        id:"merge-delete", title:"Злиття та видалення гілок", cat:"branch", items:[
+          { q:"Злити гілку з merge‑комітом", tags:["merge","no-ff"], cmds:[ `git fetch origin`, `git merge --no-ff <branch>` ], hint:"Створить merge‑коміт (потрібно інколи для збереження контексту)." },
+          { q:"Видалити гілку на сервері", tags:["branch","remote-delete"], cmds:[ `git push origin --delete <branch>` ], hint:"Потрібні права на репозиторій." }
+        ]
+      },
       {
-        id:"commit-history",
-        title:"Локальні зміни, коміти та історія",
-        cat:"inspect",
-        items:[
+        id:"commit-history", title:"Локальні зміни, коміти та історія", cat:"inspect", items:[
           { q:"Перевірити статус", tags:["status","inspect"], cmds:[`git status -sb`], hint:"Короткий формат, показує гілку." },
-          { q:"Порівняти незакомічене (diff)", tags:["diff","inspect"], cmds:[`git diff`], hint:"Різниця робочої теки з індексом." },
+          { q:"Перевірити підготовлені до коміту зміни", tags: ["diff","inspect", "stage"], cmds: [`git diff --staged`], hint: "Перевіряє, що ти додав у коміт перед git commit. Корисно для QA, щоб уникнути помилкових файлів." },
           { q:"Додати файли в індекс", tags:["add","stage"], cmds:[`git add <file>`,`git add .`], hint:"Краще вибірково — для чистих комітів." },
-          { q:"Зробити коміт", tags:["commit"], cmds:[`git commit -m "QA: уточнення сценаріїв"`], hint:"Префікс QA полегшує фільтрацію." },
+          { q:"Зробити коміт", tags:["commit"], cmds:[`git commit -m "QA: уточнення сценаріїв"`], hint:"Пишіть повідомлення в теперішньому часі (наказовий спосіб), напр. 'Add tests', а не 'Added tests'." },
           { q:"Історія компактно + граф", tags:["log","inspect"], cmds:[`git log --oneline --graph --decorate --all --date=relative`], hint:"Зручно для огляду гілок і тегів." }
         ]
       },
       {
-        id:"safe-ops",
-        title:"Безпечні операції (відкат/чистка)",
-        cat:"safe",
-        items:[
+        id:"safe-ops", title:"Безпечні операції (відкат/чистка)", cat:"safe", items:[
           { q:"Скасувати локальні зміни у файлі", tags:["restore","safe"], cmds:[`git restore --source=HEAD -- <file>`], hint:"Повертає файл до HEAD." },
-          { q:"Скасувати всі незакомічені зміни", tags:["restore","reset","safe"], cmds:[`git restore --worktree --staged --source=HEAD :/`], hint:"Робоча тека та індекс → HEAD." },
-          { q:"Відкотити коміт (зберегти історію)", tags:["revert","safe"], cmds:[`git revert <commit>`], hint:"Створює «зворотний» коміт; історія лінійна." },
-          { q:"М’який reset (залишити staged)", tags:["reset","safe"], cmds:[`git reset --soft <commit>`], hint:"Коміти скасовуються, зміни лишаються staged." }
+          { q:"Відкотити коміт (зберегти історію)", tags:["revert","safe"], cmds:[`git revert <commit>`], hint:"Краще для QA, ніж reset, бо зберігає історію. Після revert зроби git push." },
+          { q: "Безпечне скидання до origin/main без втрат", destructive: true, tags: ["reset","safe", "recipe"], cmds: [`git switch -c temp-backup`, `git switch main`, `git fetch origin`, `git reset --hard origin/main`, `git switch temp-backup`], hint: "⚠️ Зберігає твої локальні зміни в тимчасовій гілці temp-backup." }
         ]
       },
       {
-        id:"tags-release",
-        title:"Теги та релізи",
-        cat:"tags",
-        items:[
+        id:"tags-release", title:"Теги та релізи", cat:"tags", items:[
           { q:"Показати всі теги (за датою)", tags:["tag","inspect"], cmds:[`git tag --sort=-creatordate`], hint:"Останні релізи зверху." },
-          { q:"Перейти у стан коду за тегом", tags:["tag","checkout"], cmds:[`git checkout tags/<tag>`], hint:"Відтворення дефекту на релізі." },
-          { q:"Створити анотований тег та відправити", tags:["tag","release"], cmds:[`git tag -a vX.Y.Z -m "Release vX.Y.Z"`,`git push origin vX.Y.Z`], hint:"Опис у тегі корисний для нотаток." }
+          { q: "Список тегів з хешами комітів", tags: ["tag","inspect"], cmds: [`git show-ref --tags`], hint: "Для QA: швидко перевірити, на який коміт вказує релізний тег." },
+          { q:"Перейти у стан коду за тегом", tags:["tag","checkout"], cmds:[`git checkout tags/<tag>`], hint:"Відтворення дефекту на релізі." }
         ]
       },
       {
-        id:"stash-cherrypick",
-        title:"Stash, cherry‑pick та корисні прийоми",
-        cat:"stash",
-        items:[
-          { q:"Відкласти локальні зміни у stash", tags:["stash","safe"], cmds:[`git stash push -u -m "qa-temp"`], hint:"-у включає untracked файли." },
-          { q:"Повернути останній stash", tags:["stash","apply"], cmds:[`git stash pop`], hint:"Повертає зміни та видаляє запис." },
-          { q:"Перенести один коміт з іншої гілки", tags:["cherry-pick"], cmds:[
-            `git fetch origin`,
-            `git switch qa/<short-task>`,
-            `git cherry-pick <commit>`
-          ], hint:"Уникай detached HEAD; працюй у своїй гілці." }
+        id:"stash-cherrypick", title:"Stash та Cherry-pick", cat:"stash", items:[
+          { q:"Відкласти локальні зміни у stash", tags:["stash","safe"], cmds:[`git stash push -u -m "qa-temp"`], hint:"-u включає untracked файли." },
+          { q:"Перенести один коміт з іншої гілки", tags:["cherry-pick"], cmds:[ `git fetch origin`, `git switch qa/<short-task>`, `git cherry-pick <commit>` ], hint:"Для тестування ізольованого фіксу. Може викликати конфлікти, якщо гілки сильно розійшлися." }
         ]
       },
       {
-        id:"pull-requests",
-        title:"Pull Request флоу (для QA)",
-        cat:"pr",
-        items:[
-          { q:"Оновити гілку перед PR (rebase на main)", tags:["pr","prepare"], cmds:[
-            `git fetch origin`,
-            `git rebase origin/main`,
-            `git push --force-with-lease`
-          ], hint:"Лінійна історія PR; --force-with-lease безпечніше, ніж --force. Якщо потрібне збереження merge‑структури — додай --rebase-merges." },
-          { q:"Створити PR (GitHub CLI, опціонально)", tags:["pr","open"], cmds:[
-            `gh pr create --base main --head qa/<short-task> --title "QA: <short desc>" --body "Опис: ..."`
-          ], hint:"Або створи PR через web‑інтерфейс." },
-          { q:"Оновити PR новими комітами", tags:["pr","update"], cmds:[
-            `git add .`,
-            `git commit -m "QA: доповнення сценаріїв"`,
-            `git push`
-          ], hint:"Коміти автоматично потраплять у PR." },
-          { q:"Squash історії PR (інтерактивно)", tags:["pr","squash","rebase"], cmds:[
-            `git fetch origin`,
-            `git rebase -i origin/main`,
-            `# Познач зайві як 'squash' або 'fixup'`,
-            `git push --force-with-lease`
-          ], hint:"Залиш один змістовний коміт перед злиттям." }
+        id:"pull-requests", title:"Pull Request флоу (для QA)", cat:"pr", items:[
+          { q:"Оновити гілку перед PR (rebase на main)", tags:["pr","prepare"], cmds:[ `git fetch origin`, `git rebase origin/main`, `git push --force-with-lease` ], hint:"Лінійна історія PR; --force-with-lease безпечніше, ніж --force." },
+          { q:"Squash історії PR (інтерактивно)", tags:["pr","squash","rebase"], cmds:[ `git fetch origin`, `git rebase -i origin/main`, `# Познач як 'squash', 'fixup' або 'reword'.`, `git push --force-with-lease` ], hint:"Для QA: використовуй тільки якщо PR твій. Якщо конфлікти – git rebase --abort і попроси dev допомоги." }
         ]
       },
       {
-        id:"conflicts",
-        title:"Конфлікти злиття: виявлення і розв’язання",
-        cat:"conflicts",
-        items:[
+        id:"conflicts", title:"Конфлікти злиття: виявлення і розв’язання", cat:"conflicts", items:[
           { q:"Побачити конфліктні файли", tags:["conflict","inspect"], cmds:[`git status`,`git diff --name-only --diff-filter=U`], hint:"U — unmerged файли." },
-          { q:"Розв’язати вручну та продовжити rebase", tags:["conflict","resolve"], cmds:[
-            `# Виріши конфлікти у файлах (<<< === >>>)`,
-            `git add <file>`,
-            `git rebase --continue`
-          ], hint:"Повторюй для кожного конфліктного файла." },
-          { q:"Скасувати rebase і повернутись назад", tags:["conflict","abort"], cmds:[`git rebase --abort`], hint:"Повертає стан гілки до початку rebase." },
-          { q:"Віддати перевагу ours/theirs (обережно)", tags:["conflict","ours-theirs"], cmds:[
-            `git checkout --ours  <file>`,
-            `git checkout --theirs <file>`,
-            `git add <file> && git rebase --continue`
-          ], hint:"Перевір diff; контексти ours/theirs відрізняються у merge vs rebase." }
+          { q:"Розв’язати вручну та продовжити rebase", tags:["conflict","resolve"], cmds:[ `# Виріши конфлікти у файлах (<<< === >>>)`, `git add <file>`, `git rebase --continue` ], hint:"Повторюй для кожного конфліктного файла." },
+          { q: "Пропустити коміт під час rebase", tags:["conflict", "rebase", "skip"], cmds:[`git rebase --skip`], hint:"Якщо конфлікт нерелевантний для твоєї гілки – пропусти коміт." }
         ]
       },
       {
-        id:"rebase",
-        title:"Rebase‑сценарії для QA (безпечні практики)",
-        cat:"rebase",
-        items:[
-          { q:"Оновити гілку поверх main", tags:["rebase","sync"], cmds:[
-            `git fetch origin`,
-            `git rebase origin/main`,
-            `git push --force-with-lease`
-          ], hint:"Чиста лінійна історія. Якщо є локальні незакомічені зміни — зроби stash або додай --autostash." },
-          { q:"Інтерактивний rebase (squash/reword)", tags:["rebase","squash"], cmds:[
-            `git fetch origin`,
-            `git rebase -i origin/main`,
-            `# pick/squash/reword за потреби`,
-            `git push --force-with-lease`
-          ], hint:"Зменши «шум» до змістовного коміту." },
-          { q:"Пропустити проблемний коміт", tags:["rebase","skip"], cmds:[
-            `git rebase origin/main`,
-            `git rebase --skip`
-          ], hint:"Перевір, чи не втрачено важливі зміни." }
+        id:"rebase", title:"Rebase‑сценарії для QA", cat:"rebase", items:[
+          { q:"Оновити гілку поверх main", tags:["rebase","sync"], cmds:[ `git fetch origin`, `git rebase origin/main`, `git push --force-with-lease` ], hint:"Чиста лінійна історія. Якщо є локальні незакомічені зміни — зроби stash або додай --autostash." }
         ]
       },
       {
-        id:"merge-delete",
-        title:"Злиття та видалення гілок",
-        cat:"merge",
-        items:[
-          { q:"Злити гілку (fast-forward тільки)", tags:["merge","ff-only","safe"], cmds:[
-            `git fetch origin`,
-            `git merge --ff-only <branch>`
-          ], hint:"Без зайвих merge‑комітів; відмовиться, якщо потрібен не‑ff merge." },
-          { q:"Злити гілку з merge‑комітом", tags:["merge","no-ff"], cmds:[
-            `git fetch origin`,
-            `git merge --no-ff <branch>`
-          ], hint:"Створить merge‑коміт (потрібно інколи для збереження контексту)." },
-          { q:"Видалити локальну гілку (безпечне)", tags:["branch","delete"], cmds:[
-            `git branch -d <branch>`
-          ], hint:"Видалить, лише якщо гілка злита. Для примусового — -D (обережно)." },
-          { q:"Видалити гілку на сервері", tags:["branch","remote-delete"], cmds:[
-            `git push origin --delete <branch>`
-          ], hint:"Потрібні права на репозиторій." }
+        id:"aliases", title:"Псевдоніми (aliases) для швидкості", cat:"recipes", items:[
+          { q:"Створити корисні скорочення (псевдоніми)", tags:["alias", "config", "recipe"], cmds:[ `git config --global alias.st "status -sb"`, `git config --global alias.co "checkout"`, `git config --global alias.lg "log --oneline --graph --decorate --all"` ], hint:"Тепер можна писати 'git st' замість 'git status -sb'." },
+          { q: "Створити alias для безпечного pull", tags:["alias", "config", "recipe"], cmds:[`git config --global alias.pl "pull --ff-only"`], hint:"Швидкий безпечний pull для QA." }
         ]
       },
       {
-        id:"qa-recipes-adv",
-        title:"Розширені рецепти для QA задач",
-        cat:"recipes",
-        items:[
-          { q:"Чистий main = origin/main (руйнівно)", tags:["recipe","sync","clean"], cmds:[
-            `git switch main`,
-            `git fetch origin --prune`,
-            `git reset --hard origin/main`
-          ], hint:"Втратить локальні незапушені коміти у main. Збережи їх у окремій гілці перед цим." },
-          { q:"Створити тестову гілку від реліз‑тега", tags:["recipe","tag","branch"], cmds:[
-            `git fetch --tags`,
-            `git checkout -b qa/<task>-from-<tag> <tag>`
-          ], hint:"Для відтворення релізного стану." },
-          { q:"Порівняти теги (оцінка ризиків)", tags:["recipe","diff","tags"], cmds:[
-            `git fetch --tags`,
-            `git log --oneline --decorate <tag1>.. <tag2>`,
-            `git diff --stat <tag1>.. <tag2>`
-          ], hint:"Історія + статистика змін по файлах." },
-          { q:"Точково підтягнути фікс (cherry‑pick)", tags:["recipe","cherry-pick"], cmds:[
-            `git fetch origin`,
-            `git switch qa/<short-task>`,
-            `git cherry-pick <commit>`
-          ], hint:"Уникай merge, якщо потрібен лише один коміт." }
+        id: "diff-inspect", title: "Diff та інспекція змін (для QA-рев'ю)", cat: "inspect", items: [
+          { q: "Порівняти зміни між гілками", tags: ["diff", "inspect"], cmds: [`git diff main..<branch>`], hint: "Показує, що додали в фічер-гілку. Корисно перед тестуванням PR." },
+          { q: "Хто змінив рядок у файлі (blame)", tags: ["blame", "inspect"], cmds: [`git blame <file>`], hint: "Допомагає знайти автора бага для звіту в Jira." },
+          { q: "Зміни з останнього pull", tags: ["diff", "sync"], cmds: [`git diff @{u}`], hint: "Порівнює з upstream (наприклад, origin/main). Використовуй після git fetch." }
+        ]
+      },
+      {
+        id: "patches", title: "Патчі та фікси для QA-тестів", cat: "recipes", items: [
+          { q: "Створити та застосувати патч з коміту", tags: ["patch", "recipe"], cmds: [`git format-patch -1 <commit> --stdout > bugfix.patch`, `git apply --check bugfix.patch`, `git apply bugfix.patch`], hint: "Для тестування фіксу без повного merge. --check перевіряє на конфлікти спочатку." },
+          { q: "Патч з діапазону комітів", tags: ["patch", "recipe"], cmds: [`git format-patch <start>..<end> --stdout > changes.patch`], hint: "Корисно для QA, коли треба витягнути кілька фіксів з іншої гілки." }
+        ]
+      },
+      {
+        id: "debug", title: "Дебагінг та пошук багів", cat: "recipes", items: [
+          { q: "Знайти коміт, де з'явився баг (bisect з тегами)", tags: ["bisect", "debug", "recipe"], cmds: [`git bisect start`, `git bisect bad HEAD`, `git bisect good v1.0`, `# Тестуй: git bisect bad/good`, `git bisect reset`], hint: "Використовуй теги релізів (v1.0) для швидкого пошуку між версіями." }
         ]
       }
     ];
 
-    // -------- Render UI --------
+    const constellationsData = {
+        branch: [ [5, 100], [100, 250], [100, 400], [5, 1800], [400, 401] ],
+        sync: [ [20, 1010], [1010, 1020], [1020, 1030], [1030, 20], [1500, 1600], [1600, 1700], [1700, 1500] ],
+        rebase: [ [700, 710], [710, 720], [720, 50], [50, 730], [730, 740] ],
+        pr: [ [1200, 1210], [1210, 850], [850, 1200] ],
+        conflicts: [ [10, 1900], [20, 1900], [10, 20] ],
+        tags: [ [111, 222], [222, 333], [444,555] ]
+    };
+
+    const constellationLines = {};
+    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x7df6ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    for (const key in constellationsData) {
+        const vertices = [];
+        const definition = constellationsData[key];
+        for (const pair of definition) {
+            if (pair[0] < starCount && pair[1] < starCount) {
+                vertices.push(positions[pair[0] * 3], positions[pair[0] * 3 + 1], positions[pair[0] * 3 + 2]);
+                vertices.push(positions[pair[1] * 3], positions[pair[1] * 3 + 1], positions[pair[1] * 3 + 2]);
+            }
+        }
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        const line = new THREE.LineSegments(geometry, lineMaterial.clone());
+        line.userData.targetOpacity = 0;
+        constellationLines[key] = line;
+        scene.add(line);
+    }
+    onResize(); 
+    animate();
+
     const cardsEl = document.getElementById('cards');
     function cardTemplate(section){
       const itemsHtml = section.items.map((item)=>`
         <details>
           <summary>${item.q}<span class="category">${section.cat}</span></summary>
           ${item.cmds.map((c,i)=>`
-            <div class="cmd">
+            <div class="${item.destructive ? 'cmd destructive' : 'cmd'}">
               <div class="row">
                 <span class="tag">cmd ${i+1}</span>
                 <button class="btn copy" data-cmd="${encodeURIComponent(c)}">Копіювати</button>
@@ -416,104 +388,59 @@
           `).join('')}
         </details>
       `).join('');
-      return `
-        <article class="card" data-cat="${section.cat}">
-          <div class="card-header">
-            <h3 class="card-title">${section.title} <span class="pill">${section.cat}</span></h3>
-          </div>
-          <div class="card-body">${itemsHtml}</div>
-        </article>
-      `;
+      return `<article class="card" data-cat="${section.cat}"><div class="card-header"><h3 class="card-title">${section.title} <span class="pill">${section.cat}</span></h3></div><div class="card-body">${itemsHtml}</div></article>`;
     }
     function render(list){ cardsEl.innerHTML = list.map(cardTemplate).join(''); }
     render(sections);
 
-    // -------- Interaction --------
-    // Copy to clipboard
     document.addEventListener('click',(e)=>{
       const btn = e.target.closest('.copy');
       if(!btn) return;
-      const cmd = decodeURIComponent(btn.dataset.cmd);
-      navigator.clipboard.writeText(cmd).then(()=>{
+      navigator.clipboard.writeText(decodeURIComponent(btn.dataset.cmd)).then(()=>{
         const old = btn.textContent;
         btn.textContent = "Скопійовано ✓";
         btn.classList.add('good');
         setTimeout(()=>{ btn.textContent = old; btn.classList.remove('good'); }, 1400);
-      }).catch(()=> alert('Не вдалося скопіювати.') );
+      });
     });
 
-    // Search & Filters
-    const search = document.getElementById('search');
-    const clearBtn = document.getElementById('clear');
     const chips = document.getElementById('chips');
-
-    function normalize(s){ return (s||"").toLowerCase(); }
     function applyFilters(){
-      const q = normalize(search.value);
       const active = chips.querySelector('.chip.active');
       const filter = active?.dataset.filter || 'all';
       let any = false;
       document.querySelectorAll('.card').forEach(card=>{
-        const inCat = (filter==='all' || card.dataset.cat===filter);
-        const inSearch = !q || normalize(card.textContent).includes(q);
-        const show = inCat && inSearch;
+        const show = (filter==='all' || card.dataset.cat===filter);
         card.classList.toggle('hidden', !show);
         if(show) any = true;
       });
-      if(!any){
+      if(!any) {
         if(!document.querySelector('.empty')){
-          const div = document.createElement('div');
-          div.className = 'empty';
-          div.textContent = 'Нічого не знайдено. Змініть запит або фільтр.';
-          cardsEl.appendChild(div);
+            const div = document.createElement('div');
+            div.className = 'empty';
+            div.textContent = 'Нічого не знайдено.';
+            cardsEl.appendChild(div);
         }
-      }else{
+      } else {
         document.querySelector('.empty')?.remove();
       }
     }
-    search.addEventListener('input', applyFilters);
-    clearBtn.addEventListener('click', ()=>{ search.value=""; applyFilters(); });
     chips.addEventListener('click', (e)=>{
       const chip = e.target.closest('.chip');
       if(!chip) return;
       chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
       chip.classList.add('active');
+      const activeFilter = chip.dataset.filter;
+      for (const key in constellationLines) {
+          constellationLines[key].userData.targetOpacity = (key === activeFilter) ? 0.6 : 0;
+      }
       applyFilters();
     });
-    document.addEventListener('keydown',(e)=>{
-      if(e.key==='/' && document.activeElement!==search){ e.preventDefault(); search.focus(); }
-      if(e.altKey && (e.key==='t' || e.key==='T')){ e.preventDefault(); cycleTheme(); }
-    });
 
-    // Theme
-    const themeSelect = document.getElementById('themeSelect');
-    function setTheme(mode){
-      document.documentElement.classList.remove('theme-light');
-      if(mode==='light') document.documentElement.classList.add('theme-light');
-      localStorage.setItem('cosmic_theme', mode);
-      themeSelect.value = mode;
-    }
-    function initTheme(){
-      const saved = localStorage.getItem('cosmic_theme') || 'auto';
-      if(saved==='auto'){
-        const light = window.matchMedia('(prefers-color-scheme: light)').matches;
-        document.documentElement.classList.toggle('theme-light', light);
-      } else setTheme(saved);
-    }
-    function cycleTheme(){
-      const order=['auto','dark','light'];
-      const cur = themeSelect.value || localStorage.getItem('cosmic_theme') || 'auto';
-      const next = order[(order.indexOf(cur)+1)%order.length];
-      setTheme(next);
-    }
-    themeSelect.addEventListener('change', (e)=> setTheme(e.target.value));
-    initTheme();
-
-    // Card parallax hover
-    const cards = [];
-    const observer = new MutationObserver(()=>{
-      document.querySelectorAll('.card').forEach(card=>{
-        if(cards.includes(card)) return; cards.push(card);
+    // Card parallax hover effect
+    const cardObserver = new MutationObserver(()=>{
+      document.querySelectorAll('.card:not([data-observed])').forEach(card=>{
+        card.dataset.observed = 'true';
         card.addEventListener('mousemove', (e)=>{
           const r = card.getBoundingClientRect();
           const cx = (e.clientX - r.left)/r.width - 0.5;
@@ -523,7 +450,7 @@
         card.addEventListener('mouseleave', ()=>{ card.style.transform = 'none'; });
       });
     });
-    observer.observe(document.getElementById('cards'), {childList:true, subtree:true});
+    cardObserver.observe(document.getElementById('cards'), {childList:true, subtree:true});
   </script>
 </body>
 </html>
